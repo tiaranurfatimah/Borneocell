@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paket Data - Borneo Cell 2</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* HERO */
+.data-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 8%;
+    background: linear-gradient(120deg,#eaf6ff,#fff,#d9efff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+.data-hero-content { max-width: 650px; position: relative; z-index: 2; }
+.data-hero h1 {
+    color: #102f55;
+    font-size: clamp(38px,5vw,58px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+.data-hero p { color: #58718d; line-height: 1.9; }
+.data-hero-art {
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#1689e8,#07549d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 110px;
+    box-shadow: 0 25px 55px rgba(7,84,157,.2);
+}
+
+/* PRODUCT SECTION */
+.data-section {
+    padding: 75px 7%;
+    background: #f5faff;
+}
+.data-heading { text-align: center; margin-bottom: 35px; }
+.data-heading h2 { color: #102f55; font-size: 34px; margin: 12px 0; }
+.data-heading p { color: #58718d; line-height: 1.8; }
+
+.operator-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 11px;
+    margin: 30px 0 35px;
+}
+.filter-btn {
+    border: 1px solid #d7e8f6;
+    padding: 12px 22px;
+    border-radius: 30px;
+    background: white;
+    color: #102f55;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: #1689e8;
+    color: white;
+    border-color: #1689e8;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 23px;
+}
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e1eef9;
+    box-shadow: 0 8px 25px rgba(7,84,157,.07);
+    transition: .25s;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(7,84,157,.13);
+}
+.product-image {
+    height: 145px;
+    background: linear-gradient(135deg,#eaf6ff,#d9efff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+.product-image img {
+    max-width: 75%;
+    max-height: 100px;
+    object-fit: contain;
+}
+.product-image .image-fallback {
+    display: none;
+    font-size: 27px;
+    font-weight: 800;
+    color: #07549d;
+    text-align: center;
+}
+.product-content { padding: 20px; }
+.operator-name {
+    display: inline-block;
+    background: #eaf6ff;
+    color: #07549d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+.product-content h3 {
+    color: #102f55;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+.product-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #58718d;
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid #edf3f9;
+}
+.product-price {
+    color: #07549d;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 17px 0;
+}
+.add-cart-btn {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 13px;
+    background: linear-gradient(120deg,#1689e8,#07549d);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+.add-cart-btn:hover { opacity: .88; transform: translateY(-2px); }
+
+/* CART */
+.cart-section {
+    padding: 75px 7%;
+    background: white;
+}
+.cart-box {
+    max-width: 950px;
+    margin: auto;
+    background: #f5faff;
+    border: 1px solid #e1eef9;
+    border-radius: 22px;
+    padding: 30px;
+}
+.cart-box h2 { color: #102f55; margin-bottom: 20px; }
+.cart-empty { color: #58718d; padding: 20px 0; }
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #dceaf6;
+}
+.cart-item h4 { color: #102f55; margin-bottom: 5px; }
+.cart-item p { color: #58718d; font-size: 13px; }
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+.cart-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #1689e8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.cart-controls .remove-btn { background: #e34b55; }
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #dceaf6;
+    color: #102f55;
+    font-size: 20px;
+    font-weight: 800;
+}
+.checkout-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(120deg,#1689e8,#07549d);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.checkout-btn:hover { opacity: .9; }
+.cart-note {
+    color: #58718d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+    text-align: center;
+}
+.no-products {
+    text-align: center;
+    color: #58718d;
+    grid-column: 1/-1;
+    padding: 35px;
+}
+
+/* EFEK KERANJANG */
+.cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 8px;
+    margin-left: 7px;
+    border-radius: 20px;
+    background: #1689e8;
+    color: white;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.add-cart-btn {
+    position: relative;
+    overflow: hidden;
+}
+.add-cart-btn.added {
+    background: linear-gradient(120deg,#16a36a,#087b50);
+    transform: scale(.98);
+}
+.product-card.just-added {
+    animation: addedPulse .55s ease;
+}
+@keyframes addedPulse {
+    0% { box-shadow: 0 8px 25px rgba(7,84,157,.07); }
+    45% { box-shadow: 0 0 0 4px rgba(22,163,106,.18), 0 15px 35px rgba(22,163,106,.16); }
+    100% { box-shadow: 0 8px 25px rgba(7,84,157,.07); }
+}
+
+/* NOTIFIKASI BERHASIL */
+.cart-toast {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 15px 19px;
+    border: 1px solid #bcebd5;
+    border-radius: 14px;
+    background: #effcf5;
+    color: #176b48;
+    box-shadow: 0 12px 35px rgba(16,47,85,.18);
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.cart-toast-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #d2f5e3;
+    font-size: 17px;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+    .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:750px) {
+    .data-hero { flex-direction: column; text-align: center; }
+    .data-hero-art { width: 230px; height: 230px; font-size: 85px; }
+}
+@media(max-width:520px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .cart-box { padding: 20px; }
+    .cart-item { align-items: flex-start; flex-direction: column; }
+    .cart-total { font-size: 17px; }
+    .cart-toast {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NOTIFIKASI -->
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+    <span class="cart-toast-icon">✓</span>
+    <span id="cartToastMessage">Berhasil ditambahkan ke keranjang!</span>
+</div>
+
+<header class="navbar">
+    <a href="index.html" class="logo">BORNEO <span>CELL 2</span></a>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="pulsa.html">Pulsa</a>
+        <a href="paket-data.html" class="active">Paket Data</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="data-hero">
+    <div class="data-hero-content">
+        <span class="section-label">LAYANAN BORNEO CELL 2</span>
+        <h1>Paket Data untuk Internet Tanpa Batas!</h1>
+        <p>
+            Temukan berbagai pilihan paket data dari operator favoritmu.
+            Pilih kuota sesuai kebutuhan, masukkan ke keranjang,
+            dan lanjutkan pemesanan dengan mudah melalui WhatsApp.
+        </p>
+        <a href="#daftar-paket" class="button-primary">Lihat Paket Data</a>
+    </div>
+    <div class="data-hero-art">🌐</div>
+</section>
+
+<section class="data-section" id="daftar-paket">
+    <div class="data-heading">
+        <span class="section-label">PILIHAN PRODUK</span>
+        <h2>Daftar Paket Data</h2>
+        <p>Pilih operator untuk melihat paket data yang tersedia.</p>
+    </div>
+
+    <div class="operator-filters">
+        <button class="filter-btn active" data-filter="Semua">Semua</button>
+        <button class="filter-btn" data-filter="Telkomsel">Telkomsel</button>
+        <button class="filter-btn" data-filter="Smartfren">Smartfren</button>
+        <button class="filter-btn" data-filter="Tri">Tri</button>
+        <button class="filter-btn" data-filter="Indosat">Indosat</button>
+        <button class="filter-btn" data-filter="XL">XL</button>
+        <button class="filter-btn" data-filter="AXIS">AXIS</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="cart-section" id="keranjang">
+    <div class="cart-box">
+        <h2>🛒 Keranjang Belanja <span class="cart-count" id="cartCount">0</span></h2>
+
+        <div id="cartItems">
+            <p class="cart-empty">Keranjang kamu masih kosong.</p>
+        </div>
+
+        <div class="cart-total">
+            <span>Total Belanja</span>
+            <span id="cartTotal">Rp0</span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Checkout Melalui WhatsApp
+        </button>
+
+        <p class="cart-note">
+            Nomor tujuan akan kamu kirim langsung melalui WhatsApp.
+            Pastikan pilihan paket dan jumlahnya sudah sesuai.
+        </p>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-content">
+        <h2>BORNEO CELL 2</h2>
+        <p>Solusi praktis untuk kebutuhan pulsa dan paket data kamu.</p>
+        <p>WhatsApp: 089664901373</p>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Borneo Cell 2. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+// DATA PRODUK PAKET DATA
+const products = [
+    // TELKOMSEL
+    {id:1,operator:"Telkomsel",name:"7 GB",duration:"1 Hari",price:10000},
+    {id:2,operator:"Telkomsel",name:"7 GB",duration:"2 Hari",price:13000},
+    {id:3,operator:"Telkomsel",name:"7 GB",duration:"3 Hari",price:15000},
+    {id:4,operator:"Telkomsel",name:"7 GB",duration:"5 Hari",price:17000},
+    {id:5,operator:"Telkomsel",name:"9 GB",duration:"5 Hari",price:21000},
+    {id:6,operator:"Telkomsel",name:"7 GB",duration:"7 Hari",price:21000},
+    {id:7,operator:"Telkomsel",name:"5 GB",duration:"14 Hari",price:27000},
+    {id:8,operator:"Telkomsel",name:"7 GB",duration:"28 Hari",price:38000},
+    {id:9,operator:"Telkomsel",name:"17 GB",duration:"28 Hari",price:47000},
+    {id:10,operator:"Telkomsel",name:"25 GB",duration:"28 Hari",price:70000},
+
+    // SMARTFREN
+    {id:11,operator:"Smartfren",name:"1 GB",duration:"3 Hari",price:10000},
+    {id:12,operator:"Smartfren",name:"4 GB",duration:"5 Hari",price:16000},
+    {id:13,operator:"Smartfren",name:"10 GB",duration:"7 Hari",price:22000},
+    {id:14,operator:"Smartfren",name:"6 GB",duration:"7 Hari",price:18000},
+    {id:15,operator:"Smartfren",name:"7 GB",duration:"14 Hari",price:22000},
+    {id:16,operator:"Smartfren",name:"2 GB",duration:"10 Hari",price:15000},
+    {id:17,operator:"Smartfren",name:"7 GB",duration:"28 Hari",price:35000},
+    {id:18,operator:"Smartfren",name:"12 GB",duration:"28 Hari",price:58000},
+    {id:19,operator:"Smartfren",name:"Unlimited 1 GB/Hari",duration:"28 Hari",price:78000},
+    {id:20,operator:"Smartfren",name:"Unlimited 2 GB/Hari",duration:"28 Hari",price:95000},
+    {id:21,operator:"Smartfren",name:"Unlimited 1 GB/7 Hari",duration:"Tidak dicantumkan",price:20000},
+
+    // TRI
+    {id:22,operator:"Tri",name:"6 GB",duration:"1 Hari",price:10000},
+    {id:23,operator:"Tri",name:"6 GB",duration:"3 Hari",price:14000},
+    {id:24,operator:"Tri",name:"10 GB",duration:"5 Hari",price:20000},
+    {id:25,operator:"Tri",name:"12 GB",duration:"7 Hari",price:25000},
+    {id:26,operator:"Tri",name:"9 GB",duration:"28 Hari",price:40000},
+    {id:27,operator:"Tri",name:"15 GB",duration:"28 Hari",price:50000},
+    {id:28,operator:"Tri",name:"42 GB",duration:"28 Hari",price:80000},
+    {id:29,operator:"Tri",name:"AON 4 GB",duration:"Tidak dicantumkan",price:28000},
+    {id:30,operator:"Tri",name:"AON 8 GB",duration:"Tidak dicantumkan",price:35000},
+
+    // INDOSAT
+    {id:31,operator:"Indosat",name:"8 GB",duration:"2 Hari",price:14000},
+    {id:32,operator:"Indosat",name:"7 GB",duration:"5 Hari",price:20000},
+    {id:33,operator:"Indosat",name:"10 GB",duration:"5 Hari",price:22000},
+    {id:34,operator:"Indosat",name:"13 GB",duration:"7 Hari",price:25000},
+    {id:35,operator:"Indosat",name:"12 GB",duration:"14 Hari",price:35000},
+    {id:36,operator:"Indosat",name:"7 GB",duration:"28 Hari",price:35000},
+    {id:37,operator:"Indosat",name:"9 GB",duration:"28 Hari",price:40000},
+    {id:38,operator:"Indosat",name:"28 GB",duration:"28 Hari",price:65000},
+    {id:39,operator:"Indosat",name:"Unlimited 10 GB",duration:"30 Hari",price:60000},
+    {id:40,operator:"Indosat",name:"Unlimited 35 GB",duration:"30 Hari",price:108000},
+    {id:41,operator:"Indosat",name:"Unlimited 20 GB",duration:"30 Hari",price:85000},
+
+    // XL
+    {id:42,operator:"XL",name:"8 GB",duration:"1 Hari",price:10000},
+    {id:43,operator:"XL",name:"6 GB",duration:"2 Hari",price:13000},
+    {id:44,operator:"XL",name:"4 GB",duration:"5 Hari",price:17000},
+    {id:45,operator:"XL",name:"7 GB",duration:"10 Hari",price:22000},
+    {id:46,operator:"XL",name:"9 GB",duration:"10 Hari",price:27000},
+    {id:47,operator:"XL",name:"7 GB",duration:"14 Hari",price:26000},
+    {id:48,operator:"XL",name:"7 GB",duration:"28 Hari",price:37000},
+    {id:49,operator:"XL",name:"22 GB",duration:"28 Hari",price:60000},
+    {id:50,operator:"XL",name:"10 GB",duration:"28 Hari",price:42000},
+
+    // AXIS
+    {id:51,operator:"AXIS",name:"5 GB",duration:"2 Hari",price:11000},
+    {id:52,operator:"AXIS",name:"6 GB",duration:"3 Hari",price:15000},
+    {id:53,operator:"AXIS",name:"6 GB",duration:"5 Hari",price:16000},
+    {id:54,operator:"AXIS",name:"7 GB",duration:"28 Hari",price:37000},
+    {id:55,operator:"AXIS",name:"9 GB",duration:"28 Hari",price:45000},
+    {id:56,operator:"AXIS",name:"14 GB",duration:"28 Hari",price:50000}
+];
+
+const operatorImages = {
+    Telkomsel: "images/telkomsel.png",
+    Smartfren: "images/smartfren.png",
+    Tri: "images/tri.png",
+    Indosat: "images/indosat.png",
+    XL: "images/xl.png",
+    AXIS: "images/axis.png"
+};
+
+let cart = [];
+let activeFilter = "Semua";
+
+function rupiah(number) {
+    return "Rp" + number.toLocaleString("id-ID");
+}
+
+// TAMPILKAN PRODUK
+function renderProducts() {
+    const grid = document.getElementById("productGrid");
+
+    const filtered = activeFilter === "Semua"
+        ? products
+        : products.filter(product => product.operator === activeFilter);
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p class="no-products">Produk tidak ditemukan.</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(product => `
+        <div class="product-card">
+            <div class="product-image">
+                <img
+                    src="${operatorImages[product.operator]}"
+                    alt="${product.operator}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <span class="image-fallback">${product.operator}</span>
+            </div>
+
+            <div class="product-content">
+                <span class="operator-name">${product.operator}</span>
+                <h3>Paket ${product.name}</h3>
+
+                <div class="product-detail">
+                    <span>Kuota</span>
+                    <strong>${product.name}</strong>
+                </div>
+
+                <div class="product-detail">
+                    <span>Masa Aktif</span>
+                    <strong>${product.duration}</strong>
+                </div>
+
+                <div class="product-price">${rupiah(product.price)}</div>
+
+                <button class="add-cart-btn" onclick="addToCart(${product.id}, this)">
+                    + Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+// FILTER OPERATOR
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+        activeFilter = this.dataset.filter;
+        renderProducts();
+    });
+});
+
+// NOTIFIKASI BERHASIL
+function showCartToast(message) {
+    const toast = document.getElementById("cartToast");
+    const toastMessage = document.getElementById("cartToastMessage");
+
+    toastMessage.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.cartToastTimer);
+
+    window.cartToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+
+// TAMBAH PRODUK KE KERANJANG
+function addToCart(id, button) {
+    const product = products.find(item => item.id === id);
+    const existing = cart.find(item => item.id === id);
+
+    if (!product) return;
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity: 1});
+    }
+
+    renderCart();
+
+    // Efek animasi pada kartu produk
+    const card = button.closest(".product-card");
+
+    if (card) {
+        card.classList.remove("just-added");
+        void card.offsetWidth;
+        card.classList.add("just-added");
+
+        setTimeout(() => {
+            card.classList.remove("just-added");
+        }, 600);
+    }
+
+    // Efek perubahan tombol
+    const originalText = "+ Tambah ke Keranjang";
+
+    button.classList.add("added");
+    button.textContent = "✓ Berhasil Ditambahkan";
+
+    clearTimeout(button.feedbackTimer);
+
+    button.feedbackTimer = setTimeout(() => {
+        button.classList.remove("added");
+        button.textContent = originalText;
+    }, 1400);
+
+    // Notifikasi muncul di bagian atas layar
+    showCartToast("Paket " + product.name + " berhasil ditambahkan!");
+}
+
+// UBAH JUMLAH PRODUK
+function changeQuantity(id, amount) {
+    const item = cart.find(product => product.id === id);
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    renderCart();
+}
+
+// HAPUS PRODUK
+function removeItem(id) {
+    cart = cart.filter(product => product.id !== id);
+    renderCart();
+}
+
+// TAMPILKAN KERANJANG
+function renderCart() {
+    const container = document.getElementById("cartItems");
+    const totalElement = document.getElementById("cartTotal");
+    const cartCountElement = document.getElementById("cartCount");
+
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+    // Perbarui angka jumlah barang di keranjang
+    cartCountElement.textContent = totalItems;
+
+    if (cart.length === 0) {
+        container.innerHTML = '<p class="cart-empty">Keranjang kamu masih kosong.</p>';
+        totalElement.textContent = "Rp0";
+        return;
+    }
+
+    container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div>
+                <h4>${item.operator} - ${item.name}</h4>
+                <p>${item.duration} | ${rupiah(item.price)} per produk</p>
+                <p><strong>Subtotal: ${rupiah(item.price * item.quantity)}</strong></p>
+            </div>
+
+            <div class="cart-controls">
+                <button onclick="changeQuantity(${item.id},-1)">−</button>
+                <strong>${item.quantity}</strong>
+                <button onclick="changeQuantity(${item.id},1)">+</button>
+                <button class="remove-btn" onclick="removeItem(${item.id})">×</button>
+            </div>
+        </div>
+    `).join("");
+
+    const total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+    totalElement.textContent = rupiah(total);
+}
+
+// CHECKOUT WHATSAPP
+function checkout() {
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong. Silakan pilih paket data terlebih dahulu.");
+        return;
+    }
+
+    let total = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+
+    let message = "Halo Borneo Cell 2, saya ingin memesan paket data.%0A%0A";
+    message += "DAFTAR PESANAN:%0A";
+
+    cart.forEach((item,index) => {
+        message += (index + 1) + ". " + item.operator + " - " + item.name + "%0A";
+        message += "Masa aktif: " + item.duration + "%0A";
+        message += "Jumlah: " + item.quantity + "%0A";
+        message += "Subtotal: " + rupiah(item.price * item.quantity) + "%0A%0A";
+    });
+
+    message += "TOTAL: " + rupiah(total) + "%0A%0A";
+    message += "Nomor tujuan akan saya kirim melalui chat WhatsApp.%0A";
+    message += "Mohon diproses. Terima kasih.";
+
+    window.open("https://wa.me/6289664901373?text=" + message, "_blank");
+}
+
+// TAMPILKAN SEMUA PRODUK SAAT HALAMAN DIBUKA
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>

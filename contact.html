@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Borneo Cell 2</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Manrope', Arial, sans-serif;
+            background: #f5faff;
+        }
+
+        /* HERO CONTACT DENGAN FOTO KONTER */
+        .contact-hero {
+            min-height: 390px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(5, 45, 85, 0.68), rgba(5, 45, 85, 0.68)),
+                url("images/borneo2.jpeg") center/cover no-repeat;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero h1 {
+            color: white;
+            font-size: 46px;
+            margin-bottom: 18px;
+        }
+
+        .contact-hero p {
+            color: white;
+            max-width: 680px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section {
+            padding: 70px 8%;
+            background: linear-gradient(180deg, #f4faff, #ffffff);
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-heading h2 {
+            color: #07549d;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .contact-heading p {
+            color: #637b94;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(30, 100, 160, 0.10);
+            border: 1px solid #e2effb;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 17px 40px rgba(30, 100, 160, 0.15);
+        }
+
+        .contact-card h2 {
+            color: #07549d;
+            font-size: 23px;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 27px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            background: #e3f3ff;
+            color: #087bd1;
+            min-width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .contact-item h3 {
+            color: #183c60;
+            font-size: 16px;
+            margin: 2px 0 7px;
+        }
+
+        .contact-item p {
+            color: #637b94;
+            line-height: 1.8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .contact-item a {
+            color: #087bd1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 14px 26px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #1689e8, #07549d);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 7px 18px rgba(22, 137, 232, 0.22);
+            transition: 0.3s;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* BAGIAN AJAKAN */
+        .contact-bottom {
+            padding: 65px 8%;
+            text-align: center;
+            background: linear-gradient(120deg, #dff1ff, #ffffff, #e8f5ff);
+        }
+
+        .contact-bottom h2 {
+            color: #07549d;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .contact-bottom p {
+            color: #58718d;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero {
+                min-height: 330px;
+                padding: 75px 6%;
+            }
+
+            .contact-hero h1 {
+                font-size: 34px;
+            }
+
+            .contact-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="index.html" class="logo">BORNEO <span>CELL 2</span></a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="pulsa.html">Pulsa</a>
+        <a href="paket-data.html">Paket Data</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO CONTACT -->
+<section class="contact-hero">
+    <div class="contact-hero-content">
+        <h1>Hubungi Kami</h1>
+        <p>
+            Ada pertanyaan mengenai pulsa dan paket data?
+            Jangan ragu untuk menghubungi Borneo Cell 2.
+            Kami siap membantu memenuhi kebutuhan komunikasi
+            dan akses internet Anda.
+        </p>
+    </div>
+</section>
+
+<!-- INFORMASI KONTAK -->
+<section class="contact-section">
+
+    <div class="contact-heading">
+        <h2>Informasi & Pelayanan</h2>
+        <p>Temukan informasi lengkap mengenai Borneo Cell 2.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <!-- KONTAK -->
+        <div class="contact-card">
+            <h2>Informasi Kontak</h2>
+
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>
+                    <h3>Alamat</h3>
+                    <p>
+                        Jl. Ir. Juanda No. 100, Gandekan,
+                        Kecamatan Jebres, Kota Surakarta,
+                        Jawa Tengah 57122.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>
+                    <h3>WhatsApp</h3>
+                    <p>
+                        <a href="https://wa.me/6289664901373" target="_blank">
+                            089664901373
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🕒</div>
+                <div>
+                    <h3>Jam Operasional</h3>
+                    <p>
+                        Setiap Hari<br>
+                        08.00 – 21.30 WIB
+                    </p>
+                </div>
+            </div>
+
+            <a href="https://wa.me/6289664901373"
+               target="_blank" class="contact-button">
+                Chat WhatsApp
+            </a>
+        </div>
+
+        <!-- PELAYANAN -->
+        <div class="contact-card">
+            <h2>Layanan Kami</h2>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div>
+                    <h3>Pembelian Pulsa</h3>
+                    <p>
+                        Melayani pembelian pulsa untuk berbagai
+                        operator dengan proses yang praktis dan mudah.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🌐</div>
+                <div>
+                    <h3>Paket Data Internet</h3>
+                    <p>
+                        Menyediakan berbagai pilihan paket data
+                        sesuai kebutuhan internet pelanggan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">🤝</div>
+                <div>
+                    <h3>Pelayanan Ramah</h3>
+                    <p>
+                        Kami berusaha memberikan pelayanan yang
+                        cepat, mudah, dan ramah kepada setiap pelanggan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AJAKAN HUBUNGI -->
+<section class="contact-bottom">
+    <h2>Butuh Pulsa atau Paket Data?</h2>
+
+    <p>
+        Hubungi Borneo Cell 2 sekarang dan dapatkan
+        pelayanan yang praktis untuk kebutuhan Anda.
+    </p>
+
+    <a href="https://wa.me/6289664901373"
+       target="_blank" class="contact-button">
+        Hubungi Kami Sekarang
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Borneo Cell 2. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
