@@ -6,285 +6,394 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | Borneo Cell 2</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
-
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">
-        BORNEO<span>CELL 2.</span>
-    </a>
+    <a href="index.html" class="logo logo-text-only">
+    <div>
+        <h2>BORNEO CELL 2</h2>
+        <span>PULSA & PAKET DATA</span>
+    </div>
+</a>
 
-    <nav class="nav-links">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav class="nav-menu" id="navMenu">
         <a href="index.html">Home</a>
         <a href="about.html" class="active">About Us</a>
         <a href="pulsa.html">Pulsa</a>
         <a href="paket-data.html">Paket Data</a>
         <a href="contact.html">Contact</a>
     </nav>
-
-    <a href="https://wa.me/6289664901373" class="nav-button">
-        Hubungi Kami ↗
-    </a>
 </header>
 
+<main class="about-page-new">
 
-<!-- ABOUT HERO -->
-<section class="about-hero">
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <span class="about-label">WELCOME TO BORNEO CELL 2</span>
 
-    <div class="about-decoration"></div>
+            <h1>
+                Lebih Dekat dengan
+                <span>Borneo Cell 2</span>
+            </h1>
 
-    <div class="about-hero-content">
-        <div class="section-label">GET TO KNOW US</div>
+            <p>
+                Kebutuhan komunikasi dan internet semakin penting dalam
+                kehidupan sehari-hari. Borneo Cell 2 hadir untuk membantu
+                pelanggan mendapatkan pulsa dan paket data dengan mudah,
+                praktis, dan harga yang bersahabat.
+            </p>
 
-        <h1>
-            Mengenal Lebih Dekat
-            <span>Borneo Cell 2.</span>
-        </h1>
+            <div class="about-hero-buttons">
+                <a href="contact.html" class="about-btn-primary">
+                    Hubungi Kami →
+                </a>
+                <a href="#cerita-kami" class="about-btn-secondary">
+                    Kenali Kami
+                </a>
+            </div>
 
-        <p>
-            Lebih dari sekadar konter, kami hadir untuk
-            membantu memenuhi kebutuhan komunikasi dan
-            internet dalam aktivitas sehari-hari.
-        </p>
-
-        <a href="#about-profile" class="button-primary">
-            Kenali Kami <span>↓</span>
-        </a>
-    </div>
-
-    <div class="about-hero-photo">
-        <img src="images/borneo2.jpeg"
-             alt="Konter asli Borneo Cell 2">
-        <div class="about-photo-label">
-            <strong>BORNEO CELL 2</strong>
-            <span>Pulsa & Paket Data</span>
-        </div>
-    </div>
-
-</section>
-
-
-<!-- COMPANY PROFILE -->
-<section class="about-profile" id="about-profile">
-
-    <div class="about-profile-image">
-        <img src="images/caseacc.jpeg"
-             alt="Tempat usaha Borneo Cell 2">
-
-        <div class="about-image-decoration">✦</div>
-    </div>
-
-    <div class="about-profile-content">
-
-        <div class="section-label">WHO WE ARE</div>
-
-        <h2>
-            Tentang
-            <span>Borneo Cell 2</span>
-        </h2>
-
-        <p>
-            Borneo Cell 2 merupakan usaha konter yang
-            berfokus pada penjualan pulsa dan paket data.
-            Kami hadir untuk membantu masyarakat memenuhi
-            kebutuhan komunikasi dan akses internet dengan
-            pelayanan yang praktis, mudah, dan ramah.
-        </p>
-
-        <p>
-            Dengan menyediakan berbagai pilihan operator
-            seluler, Borneo Cell 2 berusaha memberikan
-            kemudahan bagi pelanggan dalam mendapatkan
-            layanan pulsa dan paket data sesuai kebutuhan.
-        </p>
-
-        <div class="about-highlight">
-            <span>✦</span>
-            <div>
-                <strong>Praktis dan Mudah</strong>
-                <p>Membantu kebutuhan komunikasi sehari-hari.</p>
+            <div class="about-hero-note">
+                <span>✓</span> Mudah • Praktis • Bersahabat
             </div>
         </div>
 
-    </div>
+        <div class="about-hero-image">
+            <div class="about-image-decoration"></div>
+            <div class="about-image-card">
+                <img src="images/about-borneo2.jpg"
+                     alt="Borneo Cell 2"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
 
-</section>
+                <div class="about-image-fallback">
+                    <span>🏪</span>
+                    <strong>BORNEO CELL 2</strong>
+                    <small>Foto konter dapat ditambahkan di sini</small>
+                </div>
 
+                <div class="about-image-caption">
+                    <span>📍</span>
+                    <div>
+                        <strong>Borneo Cell 2</strong>
+                        <small>Teman kebutuhan internet Anda</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- VISION MISSION -->
-<section class="vision-section">
+    <!-- CERITA KAMI -->
+    <section class="about-story" id="cerita-kami">
+        <div class="about-story-image">
+            <div class="story-illustration" role="img" aria-label="Ilustrasi smartphone, kartu SIM, dan ikon sinyal Borneo Cell 2">
+                <svg viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="storyBgGrad" x1="0" y1="0" x2="440" y2="360" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#07377e"/>
+                            <stop offset="58%" stop-color="#086cdb"/>
+                            <stop offset="100%" stop-color="#1597e5"/>
+                        </linearGradient>
+                        <linearGradient id="phoneScreenGrad" x1="150" y1="70" x2="290" y2="290" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#e8f3ff"/>
+                        </linearGradient>
+                        <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff8a00"/>
+                            <stop offset="100%" stop-color="#ffb338"/>
+                        </linearGradient>
+                        <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+                            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#031b42" flood-opacity="0.28"/>
+                        </filter>
+                    </defs>
 
-    <div class="section-heading">
-        <div class="section-label">OUR PURPOSE</div>
+                    <!-- Latar Belakang -->
+                    <rect width="440" height="360" rx="24" fill="url(#storyBgGrad)"/>
+                    <circle cx="370" cy="62" r="95" fill="#ffffff" fill-opacity="0.06"/>
+                    <circle cx="65" cy="300" r="85" fill="#ffffff" fill-opacity="0.06"/>
+                    <circle cx="220" cy="180" r="132" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="7 7"/>
+                    <circle cx="220" cy="180" r="165" stroke="#ff8a00" stroke-opacity="0.24" stroke-width="1.5"/>
 
-        <h2>
-            Tujuan dan
-            <span>Komitmen Kami</span>
-        </h2>
+                    <!-- Gelombang Sinyal Kanan Atas -->
+                    <g transform="translate(305, 58)">
+                        <circle cx="38" cy="38" r="30" fill="#ffffff" fill-opacity="0.14"/>
+                        <circle cx="38" cy="38" r="22" fill="#ffffff"/>
+                        <path d="M23 36C27 31.5 32.2 29 38 29C43.8 29 49 31.5 53 36" stroke="#086cdb" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M27.5 41.5C30.4 38.4 34 36.8 38 36.8C42 36.8 45.6 38.4 48.5 41.5" stroke="#ff8a00" stroke-width="3.2" stroke-linecap="round"/>
+                        <circle cx="38" cy="46.5" r="3" fill="#07377e"/>
+                    </g>
 
-        <p>
-            Memberikan kemudahan dalam memenuhi kebutuhan
-            komunikasi dan akses internet.
-        </p>
-    </div>
+                    <!-- Gelombang Sinyal Pancaran Smartphone -->
+                    <path d="M294 114C310 123 320 139 320 158" stroke="#ffdb3d" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.9"/>
+                    <path d="M304 100C326 113 339 135 339 160" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.65"/>
 
-    <div class="vision-grid">
+                    <!-- Smartphone Utama -->
+                    <g filter="url(#cardShadow)">
+                        <rect x="148" y="48" width="144" height="258" rx="26" fill="#052456"/>
+                        <rect x="155" y="55" width="130" height="244" rx="20" fill="url(#phoneScreenGrad)"/>
+                        <!-- Speaker / Notch -->
+                        <rect x="197" y="63" width="46" height="6" rx="3" fill="#07377e" fill-opacity="0.22"/>
 
-        <div class="vision-card">
-            <div class="vision-icon">◎</div>
+                        <!-- Status Bar Sinyal di Layar -->
+                        <rect x="171" y="84" width="6" height="8" rx="2" fill="#ff8a00"/>
+                        <rect x="180" y="80" width="6" height="12" rx="2" fill="#ff8a00"/>
+                        <rect x="189" y="75" width="6" height="17" rx="2" fill="#086cdb"/>
+                        <rect x="198" y="70" width="6" height="22" rx="2" fill="#086cdb"/>
+                        <rect x="236" y="76" width="34" height="14" rx="7" fill="#086cdb"/>
+                        <text x="253" y="86" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="8.5" font-weight="800">4G+</text>
 
-            <h3>Visi Kami</h3>
+                        <!-- Kartu Info Layar -->
+                        <rect x="170" y="106" width="100" height="72" rx="14" fill="#086cdb"/>
+                        <text x="220" y="128" text-anchor="middle" fill="#ffdb3d" font-family="Poppins, sans-serif" font-size="8" font-weight="700" letter-spacing="1">BORNEO CELL 2</text>
+                        <text x="220" y="150" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="16" font-weight="800">KUOTA ON</text>
+                        <rect x="186" y="158" width="68" height="12" rx="6" fill="#ffffff" fill-opacity="0.18"/>
+                        <text x="220" y="167" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="7.5" font-weight="600">Pulsa &amp; Paket Data</text>
 
-            <p>
-                Menjadi usaha konter yang dapat diandalkan
-                dalam memenuhi kebutuhan pulsa dan paket
-                data dengan pelayanan yang mudah dan ramah.
-            </p>
+                        <!-- Baris Menu Cepat di Layar -->
+                        <rect x="170" y="190" width="46" height="44" rx="10" fill="#ffffff" stroke="#d5e7fb" stroke-width="1.5"/>
+                        <circle cx="193" cy="206" r="8" fill="#ff8a00" fill-opacity="0.18"/>
+                        <path d="M193 201V211M189 206H197" stroke="#ff8a00" stroke-width="2" stroke-linecap="round"/>
+                        <text x="193" y="226" text-anchor="middle" fill="#07377e" font-family="Poppins, sans-serif" font-size="8" font-weight="700">Pulsa</text>
+
+                        <rect x="224" y="190" width="46" height="44" rx="10" fill="#ffffff" stroke="#d5e7fb" stroke-width="1.5"/>
+                        <circle cx="247" cy="206" r="8" fill="#086cdb" fill-opacity="0.15"/>
+                        <path d="M242 208C244.5 204.5 249.5 204.5 252 208" stroke="#086cdb" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="247" cy="210.5" r="1.5" fill="#086cdb"/>
+                        <text x="247" y="226" text-anchor="middle" fill="#07377e" font-family="Poppins, sans-serif" font-size="8" font-weight="700">Data</text>
+
+                        <!-- Tombol CTA Bawah Layar -->
+                        <rect x="170" y="246" width="100" height="28" rx="14" fill="url(#orangeGrad)"/>
+                        <text x="220" y="263.5" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="9.5" font-weight="800">TERHUBUNG 24/7</text>
+                        <rect x="200" y="284" width="40" height="4" rx="2" fill="#07377e" fill-opacity="0.2"/>
+                    </g>
+
+                    <!-- Kartu SIM Mengambang di Kiri -->
+                    <g transform="translate(46, 138) rotate(-10)" filter="url(#cardShadow)">
+                        <path d="M0 14C0 6.268 6.268 0 14 0H66L88 22V106C88 113.732 81.732 120 74 120H14C6.268 120 0 113.732 0 106V14Z" fill="#ffffff"/>
+                        <rect x="10" y="12" width="38" height="14" rx="7" fill="#086cdb"/>
+                        <text x="29" y="22" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="8" font-weight="800">SIM 5G</text>
+                        <!-- Chip Kartu SIM Oranye -->
+                        <rect x="16" y="42" width="56" height="44" rx="8" fill="url(#orangeGrad)"/>
+                        <line x1="16" y1="57" x2="72" y2="57" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.85"/>
+                        <line x1="16" y1="71" x2="72" y2="71" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.85"/>
+                        <line x1="35" y1="42" x2="35" y2="86" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.85"/>
+                        <line x1="53" y1="42" x2="53" y2="86" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.85"/>
+                        <rect x="26" y="96" width="36" height="6" rx="3" fill="#07377e" fill-opacity="0.2"/>
+                    </g>
+
+                    <!-- Lencana Sinyal Kuat Kiri Atas -->
+                    <g transform="translate(38, 48)" filter="url(#cardShadow)">
+                        <rect width="106" height="44" rx="13" fill="#ffffff"/>
+                        <circle cx="22" cy="22" r="13" fill="#fff2df"/>
+                        <rect x="14.5" y="23" width="3" height="5" rx="1" fill="#ff8a00"/>
+                        <rect x="19" y="20" width="3" height="8" rx="1" fill="#ff8a00"/>
+                        <rect x="23.5" y="16" width="3" height="12" rx="1" fill="#086cdb"/>
+                        <text x="42" y="20" fill="#07377e" font-family="Poppins, sans-serif" font-size="9.5" font-weight="800">Sinyal Kuat</text>
+                        <text x="42" y="32" fill="#ff8a00" font-family="Poppins, sans-serif" font-size="8" font-weight="700">Semua Operator</text>
+                    </g>
+
+                    <!-- Titik Aksen Dekoratif -->
+                    <circle cx="384" cy="212" r="7" fill="#ffdb3d"/>
+                    <circle cx="366" cy="232" r="4" fill="#ffffff" fill-opacity="0.7"/>
+                    <circle cx="96" cy="296" r="6" fill="#ff8a00"/>
+                </svg>
+            </div>
+            <div class="story-floating">
+                <span>💙</span>
+                <div>
+                    <strong>Selalu Melayani</strong>
+                    <small>Untuk kebutuhan pelanggan</small>
+                </div>
+            </div>
         </div>
 
-        <div class="vision-card">
-            <div class="vision-icon">✦</div>
-
-            <h3>Misi Kami</h3>
+        <div class="about-story-content">
+            <span class="about-label">CERITA KAMI</span>
+            <h2>Mengenal Lebih Dekat <span>Borneo Cell 2</span></h2>
 
             <p>
-                Menyediakan berbagai pilihan pulsa dan
-                paket data, memberikan pelayanan yang baik,
-                serta mempermudah pelanggan dalam melakukan
-                pemesanan.
+                Borneo Cell 2 merupakan usaha yang bergerak di bidang
+                layanan telekomunikasi, khususnya penjualan pulsa dan
+                paket data internet.
             </p>
-        </div>
 
-    </div>
-
-</section>
-
-
-<!-- WHY CHOOSE US -->
-<section class="about-advantages">
-
-    <div class="section-heading">
-        <div class="section-label">WHY CHOOSE US</div>
-
-        <h2>
-            Mengapa Memilih
-            <span>Borneo Cell 2?</span>
-        </h2>
-
-        <p>
-            Kami berusaha memberikan pengalaman pelayanan
-            yang mudah dan nyaman bagi setiap pelanggan.
-        </p>
-    </div>
-
-    <div class="advantages-grid">
-
-        <div class="advantage-card">
-            <div class="advantage-icon">📱</div>
-            <h3>Berbagai Operator</h3>
             <p>
-                Menyediakan pilihan pulsa dan paket data
-                dari berbagai operator seluler.
+                Kami hadir untuk memberikan kemudahan bagi masyarakat
+                dalam memenuhi kebutuhan komunikasi sehari-hari.
+                Melalui pilihan produk yang beragam dan pelayanan yang
+                ramah, kami berusaha memberikan pengalaman berbelanja
+                yang nyaman bagi setiap pelanggan.
             </p>
-        </div>
 
-        <div class="advantage-card">
-            <div class="advantage-icon">⚡</div>
-            <h3>Proses Praktis</h3>
             <p>
-                Pemesanan dirancang agar mudah dilakukan
-                melalui website dan WhatsApp.
+                Bagi kami, kepuasan pelanggan bukan hanya tentang
+                transaksi, tetapi juga tentang pelayanan dan kepercayaan
+                yang dibangun.
             </p>
         </div>
+    </section>
 
-        <div class="advantage-card">
-            <div class="advantage-icon">♡</div>
-            <h3>Pelayanan Ramah</h3>
+    <!-- VISI MISI -->
+    <section class="about-vision-new">
+        <div class="about-heading">
+            <span class="about-label">ARAH DAN TUJUAN KAMI</span>
+            <h2>Visi & <span>Misi</span></h2>
+            <p>Menjadi usaha yang terus berkembang melalui pelayanan
+               dan kepercayaan pelanggan.</p>
+        </div>
+
+        <div class="vision-cards">
+            <article class="vision-card">
+                <div class="vision-icon">🎯</div>
+                <span>VISI KAMI</span>
+                <h3>Menjadi Pilihan Terpercaya</h3>
+                <p>
+                    Menjadi penyedia layanan pulsa dan paket data
+                    yang terpercaya serta menjadi pilihan pelanggan
+                    dalam memenuhi kebutuhan komunikasi dan internet.
+                </p>
+            </article>
+
+            <article class="vision-card mission-card">
+                <div class="vision-icon">🚀</div>
+                <span>MISI KAMI</span>
+                <h3>Memberikan Pelayanan Terbaik</h3>
+                <ul>
+                    <li>Memberikan pelayanan yang ramah dan responsif.</li>
+                    <li>Menyediakan pilihan pulsa dan paket data yang beragam.</li>
+                    <li>Memudahkan pelanggan dalam melakukan transaksi.</li>
+                    <li>Mengutamakan kepuasan dan kepercayaan pelanggan.</li>
+                    <li>Terus meningkatkan kualitas pelayanan.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="about-advantages">
+        <div class="about-heading">
+            <span class="about-label">ALASAN MEMILIH KAMI</span>
+            <h2>Kenapa Memilih <span>Borneo Cell 2?</span></h2>
+            <p>Kami berusaha memberikan pengalaman transaksi
+               yang mudah dan nyaman untuk pelanggan.</p>
+        </div>
+
+        <div class="advantage-grid">
+            <article class="advantage-card">
+                <div class="advantage-icon">💰</div>
+                <h3>Harga Bersahabat</h3>
+                <p>Pilihan produk dengan harga yang bersahabat
+                   untuk berbagai kebutuhan.</p>
+            </article>
+
+            <article class="advantage-card">
+                <div class="advantage-icon">📱</div>
+                <h3>Pilihan Beragam</h3>
+                <p>Tersedia pilihan pulsa dan paket data
+                   dari berbagai operator.</p>
+            </article>
+
+            <article class="advantage-card">
+                <div class="advantage-icon">🤝</div>
+                <h3>Pelayanan Ramah</h3>
+                <p>Mengutamakan pelayanan yang baik dan
+                   membantu kebutuhan pelanggan.</p>
+            </article>
+
+            <article class="advantage-card">
+                <div class="advantage-icon">⚡</div>
+                <h3>Transaksi Praktis</h3>
+                <p>Proses pembelian dibuat mudah agar
+                   pelanggan lebih nyaman bertransaksi.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- KOMITMEN -->
+    <section class="about-commitment-new">
+        <div class="commitment-circle"></div>
+
+        <div class="commitment-text">
+            <span>KOMITMEN BORNEO CELL 2</span>
+            <h2>Kepercayaan Pelanggan Adalah Prioritas Kami.</h2>
             <p>
-                Mengutamakan pelayanan yang ramah dan
-                membantu kebutuhan pelanggan.
+                Kami percaya bahwa pelayanan yang baik dimulai dari
+                sikap ramah, informasi yang jelas, dan kemauan untuk
+                membantu pelanggan. Karena itu, Borneo Cell 2 akan
+                terus berusaha memberikan pelayanan yang semakin baik.
             </p>
+            <a href="contact.html">Kenali Layanan Kami →</a>
         </div>
 
-    </div>
+        <div class="commitment-symbol">✦</div>
+    </section>
 
-</section>
-
-
-<!-- LOCATION -->
-<section class="about-location">
-
-    <div class="location-content">
-        <div class="section-label">OUR LOCATION</div>
-
-        <h2>
-            Temukan
-            <span>Borneo Cell 2</span>
-        </h2>
-
-        <p>
-            Kami berlokasi di wilayah Gandekan,
-            Kecamatan Jebres, Kota Surakarta,
-            Jawa Tengah.
-        </p>
-
-        <div class="location-address">
-            <strong>Alamat Konter</strong>
-            <p>
-                Jl. Ir. Juanda No. 100, Gandekan,
-                Kecamatan Jebres, Kota Surakarta,
-                Jawa Tengah 57122.
-            </p>
+    <!-- LOKASI DAN JAM OPERASIONAL -->
+    <section class="about-location-new">
+        <div class="about-heading">
+            <span class="about-label">KUNJUNGI KAMI</span>
+            <h2>Lokasi & <span>Jam Operasional</span></h2>
+            <p>Kami siap membantu kebutuhan pulsa dan paket data Anda.</p>
         </div>
-    </div>
 
-    <div class="location-decoration">
-        <span>📍</span>
-        <strong>Borneo Cell 2</strong>
-        <p>Gandekan, Jebres, Surakarta</p>
-    </div>
+        <div class="location-cards">
+            <div class="location-detail-card">
+                <div class="location-detail-icon">📍</div>
+                <h3>Lokasi Konter</h3>
+                <p>
+                    Jl. Ir. Juanda No.100, Gandekan, Kecamatan Jebres,
+                    Kota Surakarta, Jawa Tengah 57122.
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Ir.+Juanda+No.100+Gandekan+Surakarta"
+                   target="_blank" rel="noopener">
+                    Lihat Petunjuk Lokasi →
+                </a>
+            </div>
 
-</section>
+            <div class="location-detail-card hours-card">
+                <div class="location-detail-icon">🕒</div>
+                <h3>Jam Operasional</h3>
+                <p>Senin – Minggu</p>
+                <strong>08.00 – 21.30 WIB</strong>
+                <small>Buka setiap hari untuk melayani pelanggan.</small>
+            </div>
+        </div>
 
+        <div class="about-map">
+            <iframe
+                src="https://www.google.com/maps?q=Jl.%20Ir.%20Juanda%20No.100,%20Gandekan,%20Jebres,%20Surakarta,%20Jawa%20Tengah&output=embed"
+                width="100%"
+                height="350"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
 
-<!-- FOOTER -->
+    <!-- CTA -->
+    <section class="about-final-cta">
+        <span>BORNEO CELL 2</span>
+        <h2>Butuh Pulsa atau Paket Internet?</h2>
+        <p>Kami siap membantu memenuhi kebutuhan komunikasi
+           dan internet Anda.</p>
+
+        <a href="https://wa.me/6285602810203"
+           target="_blank" rel="noopener">
+            <span>💬</span> Hubungi Kami Sekarang
+        </a>
+    </section>
+
+</main>
+
 <footer class="footer">
-
-    <div class="footer-main">
-
-        <div class="footer-brand">
-            <a href="index.html" class="logo">
-                BORNEO<span>CELL 2.</span>
-            </a>
-
-            <p>
-                Solusi kebutuhan pulsa dan paket data
-                dengan pelayanan praktis dan ramah.
-            </p>
-        </div>
-
-        <div class="footer-links">
-            <strong>Quick Links</strong>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="pulsa.html">Pulsa</a>
-            <a href="paket-data.html">Paket Data</a>
-            <a href="contact.html">Contact</a>
-        </div>
-
-        <div class="footer-contact">
-            <strong>Contact Us</strong>
-            <p>WhatsApp: 089664901373</p>
-            <p>Gandekan, Jebres, Surakarta</p>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        © 2026 Borneo Cell 2. All Rights Reserved.
-    </div>
-
+    <h3>BORNEO CELL 2</h3>
+    <p>Solusi Mudah untuk Kebutuhan Pulsa dan Internet Anda.</p>
+    <p>© 2026 Borneo Cell 2. All Rights Reserved.</p>
 </footer>
 
 </body>
